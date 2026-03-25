@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cursos Online</title>
+  
+    <link rel="stylesheet" href="CSS/style4.css" />
+
+</head>
+<body>
+  <header class="header">
+        <nav class="navbar">
+
+          <div class="novalogopequena">
+          <img id="LOGO" src="LOGOS/novalogopequena.png">
+          <h2 class="logo"><a href="websitemodelo.html">ENDEAVOR</a></h2>
+          </div>
+
+          
+          <ul class="links">
+            <li><a href="websitemodelo2.html">Design Gráfico</a></li>
+            <li><a href="websitemodelo3.html">Vídeos</a></li>
+            <li><a href="websitemodelo4.html">Curso</a></li>
+            <li><a href="websitemodelo5.html">Loja</a></li>
+            <li><a href="websitemodelo6.html">Contato</a></li>
+          </ul>
+
+        </nav>
+      </header>
+
+<section class="container">
+    <div class="tittlecurse">
+
+      <h2 class="tt">Opções de nossos cursos</h2>
+
+    </div>
+  
+  
+    <div class="curso">
+        <h2>Design</h2>
+        <p>Aprenda os conceitos e regras básicas do Design connosco do zero.</p>
+       <form action="cursodesign.html" target="_blank">
+          <button type="submit" >VER CURSO</button>
+        </form>
+    </div>
+
+    <div class="curso">
+        <h2>Edição de Vídeo</h2>
+        <p>Dê estilo e singularidade para os seus vídeos com um curso completo.</p>
+        <form action="cursoeditvideo.html" target="_blank">
+          <button type="submit" >VER CURSO</button>
+        </form>
+
+    </div>
+
+    <div class="curso">
+        <h2>HTML + CSS</h2>
+        <p>Crie sites completos com boas práticas.</p>
+       <form action="#" target="_blank">
+          <button type="submit" >VER CURSO</button>
+        </form>
+    </div>
+</section>
+
+
+<div class="robo-endeavor">
+
+    <div class="balao-robo">
+        <img src="LOGOS/novalogopequena.png" class="icone-robo">
+        Veja os cursos!
+    </div>
+
+    <div class="robo">
+
+        <div class="cabeca">
+            <div class="olhos">
+                <div class="olho"></div>
+                <div class="olho"></div>
+            </div>
+        </div>
+
+        <div class="corpo"></div>
+        <div class="braco"></div>
+
+        <div class="rodas">
+            <div class="roda"></div>
+            <div class="roda"></div>
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<!-- CHATBOT IA -->
+<div class="chatbot-container">
+    <div class="chatbot-header" onclick="toggleChat()">
+        🤖 Vor IA
+    </div>
+
+    <div class="chatbot-body" id="chatBody">
+        <div class="messages" id="messages"></div>
+
+        <div class="chat-input">
+            <input type="text" id="userInput" placeholder="Digite algo..." onkeydown="handleKey(event)">
+            <button onclick="sendMessage()">Enviar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    function handleKey(event){
+    if(event.key === "Enter"){
+        event.preventDefault();
+        sendMessage();
+    }
+}
+
+// FUNÇÃO PRA REMOVER ACENTOS
+function removerAcentos(texto) {
+    return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+// ABRIR / FECHAR CHAT
+function toggleChat(){
+    let chat = document.getElementById("chatBody");
+    chat.style.display = chat.style.display === "flex" ? "none" : "flex";
+}
+
+// ENVIAR MENSAGEM
+function sendMessage(){
+    let input = document.getElementById("userInput");
+    let msg = input.value;
+    if(msg === "") return;
+
+    addMessage("Você", msg);
+
+    let resposta = botResponse(msg);
+    setTimeout(() => {
+        addMessage("IA", resposta);
+    }, 500);
+
+    input.value = "";
+}
+
+// ADICIONAR MENSAGEM NA TELA
+function addMessage(user, text){
+    let messages = document.getElementById("messages");
+    let msgDiv = document.createElement("div");
+    msgDiv.classList.add(user === "IA" ? "msg-ia" : "msg-user");
+msgDiv.innerHTML = "<span class='nome'>" + user + ":</span> " + text;
+    messages.appendChild(msgDiv);
+    messages.scrollTop = messages.scrollHeight;
+}
+
+// 🧠 CÉREBRO DO BOT
+function botResponse(msg){
+    msg = msg.toLowerCase();
+    msg = removerAcentos(msg);
+
+    // SAUDAÇÃO
+    if(msg.includes("oi") || msg.includes("ola"))
+        return "Olá! 👋 Posso te ajudar com nossos cursos.";
+
+    // PROFESSORES (ANTES DE CURSOS)
+    if(msg.includes("nathan"))
+        return "O Nathan é o professor de Design 🎨 e ensina desde o básico até o avançado.";
+
+    if(msg.includes("yuri") && msg.includes("camera"))
+        return "O Yuri usa uma câmera Sony ZV-E10 📷.";
+
+    if(msg.includes("yuri"))
+        return "O Yuri é o professor de edição de vídeos 🎬.";
+
+    // CURSOS
+    if(msg.includes("curso"))
+        return "Temos cursos de Design 🎨, Vídeo 🎬 e HTML 💻. Qual você quer conhecer?";
+
+    // DESIGN
+    if(msg.includes("design"))
+        return "Nosso curso de Design é completo 🎨: você aprende cores, tipografia, layout e muito mais com o Nathan.";
+
+    // VIDEO
+    if(msg.includes("video"))
+        return "No curso de vídeo 🎬 você aprende edição, cortes, efeitos e técnicas profissionais com o Yuri.";
+
+    // HTML
+    if(msg.includes("html"))
+        return "No curso de HTML + CSS 💻 você aprende a criar sites completos do zero.";
+
+    // AULAS ESPECÍFICAS
+    if(msg.includes("aula") && msg.includes("design"))
+        return "O curso de Design tem aulas como: introdução, elementos, princípios, cores, tipografia e composição.";
+
+    if(msg.includes("aula") && msg.includes("video"))
+        return "No curso de vídeo você terá aulas completas de edição e produção profissional 🎬.";
+
+    // AULA GENÉRICA
+    if(msg.includes("aula"))
+        return "Temos aulas de Design 🎨, Vídeo 🎬 e HTML 💻. Qual você quer ver?";
+
+    // COMO FUNCIONA
+    if(msg.includes("como funciona"))
+        return "Os cursos funcionam por aulas em vídeo 📚. Você aprende no seu ritmo.";
+
+    // PREÇO
+    if(msg.includes("valor") || msg.includes("preco"))
+        return "Os cursos têm um preço acessível 💰. Em breve mais detalhes na loja!";
+
+    // CERTIFICADO
+    if(msg.includes("certificado"))
+        return "Sim! Você pode receber um certificado 📜 ao concluir o curso.";
+
+    // INICIANTE
+    if(msg.includes("iniciante"))
+        return "Sim! Os cursos são feitos para iniciantes 🚀.";
+
+    // VALE A PENA
+    if(msg.includes("vale a pena"))
+        return "Com certeza! Você aprende habilidades práticas para o mercado 💼.";
+
+    // QUE LEGAL
+    if(msg.includes("legal"))
+        return "Sim voce pode acessar aos nossos cursos em nossos limks.";
+
+    // O QUE E A ENDEAVOR
+    if(msg.includes("endeavor"))
+        return "endeavor e uma agencia de marketing.";
+
+    // O QUE E A ENDEAVOR
+    if(msg.includes("god zone"))
+        return "god zone e uma marca de camisas evangelica, referenciando uma ovelha para a marca.";
+
+    // O QUE E A ENDEAVOR
+    if(msg.includes("pap"))
+        return "e hoje senhoras e senhores.";
+
+    // O QUE E A ENDEAVOR
+    if(msg.includes("onde o yurizin estuda"))
+        return "hoje o yuri estuda no itap(instituto tecnico artistico profissional de coimbra).";
+
+    // DEFAULT
+    return "Não entendi 🤔, mas posso te ajudar com cursos, aulas ou professores!";
+}
+
+</script>
+
+
+
+</body>
+</html>

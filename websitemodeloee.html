@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     
+    
+    <title>Endeavor Designer</title>
+    
+    <link rel="stylesheet" href="CSS/style.css" />
+  
+  </head>
+
+  <body>
+    <canvas id="cursor-effect"></canvas>
+
+      <header class="header">
+        <nav class="navbar">
+
+          <div class="novalogopequena">
+          <img id="LOGO" src="LOGOS/novalogopequena.png">
+          <h2 class="logo"><a href="websitemodelo.html">ENDEAVOR</a></h2>
+          </div>
+          
+          <ul class="links">
+            <li><a href="websitemodelo2.html">Design Gráfico</a></li>
+            <li><a href="websitemodelo3.html">Vídeos</a></li>
+            <li><a href="websitemodelo4.html">Curso</a></li>
+            <li><a href="websitemodelo5.html">Loja</a></li>
+            <li><a href="websitemodelo6.html">Contato</a></li>
+          </ul>
+
+        </nav>
+      </header>
+    
+    <section class="hero-section">
+      <div class="hero">
+        <h2>ENDEAVOR DESIGNER</h2>
+        
+        <p>
+          Conheça quem somos, o que fazemos e nossas metas e objetivos! 
+        </p>
+
+        <div class="buttons">
+          <a href="videopaginicial.html" class="join">Clique Aqui</a>
+          <a href="#" class="learn">Saiba Mais</a>
+        </div>
+      </div>
+      
+      <div class="img">
+        <img src="images/PAGE1.png" alt="hero image" />
+
+      </div>
+    </section>
+
+    <div class="sobrenosodiv">
+        <h1 class="sobrenosfirst">Já ouviu falar de nós?</h1>
+        <p class="sobrenostext"> Somos um projeto em constante crescimento aonde desenvolvemos designers, vídeos, sites como esse, vetores e logomarca para clientes reais, formando um extenso portifólio e de qualidade para empresas, eventos, pessoas que são influentes.<br>Atualmente o projeto contém 2 sócios e pessoas que investem no projeto, Yuri Alves e Nathan Hiroyuki juntaram as ideias e o desejo de crescer e futuramente fundar uma empresa que gere retornos financeiros.</p>
+      </div>
+
+    <section class="sobre">
+  <div class="yuriphoto">
+    <img src="images/yuriphoto.jpg" alt="Yuri Alves" />
+  </div>
+
+  <div class="yuriinfo">
+    <p class="yuritext">
+      O meu nome é Yuri Alves, tenho 19 anos e sou natural de Itaguaí, no Rio de Janeiro, Brasil, onde nasci e cresci. Vim para Portugal com os meus pais, que procuravam proporcionar-me uma vida melhor e novas oportunidades.
+      Ao longo destes seis anos em Portugal, comecei a interessar-me pela área da multimédia. Esse interesse transformou-se rapidamente numa paixão pelos vídeos cinematográficos e pelas artes visuais aplicadas ao audiovisual. Foi nesse percurso de descoberta e aprendizagem que percebi que queria dedicar-me seriamente a esta área.
+      Durante esse tempo, surgiu a ideia de criar uma empresa juntamente com um amigo, Nathan Hiroyuki. Assim nasceu o conceito da Endeavor Designer, um nome que representa esforço, dedicação e trabalho árduo valores que sempre fizeram parte do nosso percurso.
+      Atualmente, a empresa dedica-se ao marketing para empresas, oferecendo serviços de produção de vídeo e design, ajudando marcas a comunicarem de forma criativa, estratégica e impactante.
+    </p>
+  </div>
+</section>
+      
+
+<!-- Three.js -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+<!-- Seu código -->
+<script src="script.js"></script>
+
+
+<script>
+const canvas = document.getElementById("cursor-effect");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+let particles = [];
+
+window.addEventListener("mousemove", e => {
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+
+  particles.push({
+    x: mouse.x,
+    y: mouse.y,
+    vx: (Math.random() - 0.5) * 1.5,
+    vy: (Math.random() - 0.5) * 1.5,
+    life: 1
+  });
+
+  if (particles.length > 60) particles.shift();
+});
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Partículas
+  particles.forEach((p, i) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.life -= 0.02;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(0, 220, 255, ${p.life})`;
+    ctx.fill();
+
+    // Linhas entre partículas próximas
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = p.x - particles[j].x;
+      const dy = p.y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+
+      if (dist < 500) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(0, 200, 255, ${0.15 * p.life})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+
+
+  </body>
+</html>
